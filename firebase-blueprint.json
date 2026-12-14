@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "A user-owned calendar event or reminder associated with a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent user document."
+        },
+        "title": {
+          "type": "string",
+          "description": "Event title (1 to 120 characters)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes or location details (up to 500 characters)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Gregorian ISO date key YYYY-MM-DD for deterministic cross-calendar mapping."
+        },
+        "allDay": {
+          "type": "boolean",
+          "description": "Whether the event spans the entire day."
+        },
+        "startMinute": {
+          "type": "integer",
+          "description": "Start time in minutes from midnight (0 to 1439)."
+        },
+        "endMinute": {
+          "type": "integer",
+          "description": "End time in minutes from midnight (startMinute to 1439)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PERSONAL", "WORK", "BIRTHDAY", "REMINDER", "OCCASION"],
+          "description": "Event category identifier."
+        },
+        "colorTag": {
+          "type": "string",
+          "enum": ["TURQUOISE", "SAFFRON", "CRIMSON", "INDIGO", "EMERALD"],
+          "description": "Visual accent color tag."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the event or reminder is marked completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "dateKey",
+        "allDay",
+        "startMinute",
+        "endMinute",
+        "category",
+        "colorTag",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/events/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/CalendarEvent"
+      },
+      "description": "Private calendar events belonging to a specific authenticated user."
+    }
+  }
+}

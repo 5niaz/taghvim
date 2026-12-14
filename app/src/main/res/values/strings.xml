@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">تقویم نگار</string>
+    <string name="tab_calendar">تقویم</string>
+    <string name="tab_agenda">رویدادها</string>
+    <string name="tab_converter">مبدل و تنظیمات</string>
+    <string name="action_today">امروز</string>
+    <string name="action_add_event">افزودن رویداد</string>
+    <string name="auth_sign_in_google">ورود با حساب گوگل</string>
+    <string name="auth_sign_out">خروج از حساب</string>
+</resources>
